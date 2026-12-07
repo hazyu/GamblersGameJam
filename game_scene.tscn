@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dvhymnv3ebxn7"]
+
+[ext_resource type="PackedScene" uid="uid://caylkp6l02ikr" path="res://front_scene.tscn" id="1_mlf6e"]
+[ext_resource type="Script" uid="uid://d33f6b4p4vt6f" path="res://game_scene.gd" id="1_po0ka"]
+
+[node name="GameScene" type="Node2D" unique_id=897393947]
+script = ExtResource("1_po0ka")
+
+[node name="FrontScene" parent="." unique_id=1907852959 instance=ExtResource("1_mlf6e")]
+z_index = 1
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1416166567]
+
+[node name="ActionTimer" type="Timer" parent="." unique_id=364024037]
+autostart = true
+
+[connection signal="timeout" from="ActionTimer" to="." method="_on_action_timer_timeout"]
