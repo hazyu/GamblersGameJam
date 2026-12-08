@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://bnwpdhg0h4nn"]
+
+[ext_resource type="Texture2D" uid="uid://bpsn5jivarujv" path="res://brenda/brenda.png" id="2_mbjoj"]
+[ext_resource type="Script" uid="uid://7m65nh30fl4r" path="res://brenda/brenda.gd" id="2_vkood"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3sp2k"]
+radius = 127.0
+height = 430.0
+
+[sub_resource type="Animation" id="Animation_cgauj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.5, 0.5)]
+}
+
+[sub_resource type="Animation" id="Animation_ygj2x"]
+resource_name = "walk"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(1.5, 1.5)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_on_walk_end"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_htxg7"]
+_data = {
+&"RESET": SubResource("Animation_cgauj"),
+&"walk": SubResource("Animation_ygj2x")
+}
+
+[node name="Brenda" type="Area2D" unique_id=221642835]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("2_vkood")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1154788697]
+texture = ExtResource("2_mbjoj")
+region_rect = Rect2(1412.1147, 67.81822, 445.71265, 523.8272)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=297241327]
+position = Vector2(-23, 23)
+shape = SubResource("CapsuleShape2D_3sp2k")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1832635012]
+libraries/ = SubResource("AnimationLibrary_htxg7")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

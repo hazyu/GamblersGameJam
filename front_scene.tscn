@@ -1,13 +1,18 @@
 [gd_scene format=3 uid="uid://caylkp6l02ikr"]
 
 [ext_resource type="Script" uid="uid://3e4giyuxieq0" path="res://front_scene.gd" id="1_ydar2"]
+[ext_resource type="PackedScene" uid="uid://bnwpdhg0h4nn" path="res://brenda/brenda.tscn" id="2_8o2qh"]
 [ext_resource type="PackedScene" uid="uid://cjqv1q378a53y" path="res://Jim/jim.tscn" id="2_ueyxw"]
 [ext_resource type="Texture2D" uid="uid://b6i86kapiapuw" path="res://cubicle-desk.png" id="3_ydar2"]
 
 [node name="FrontScene" type="Node2D" unique_id=897393947]
 script = ExtResource("1_ydar2")
 
-[node name="Jim" parent="." unique_id=221642835 instance=ExtResource("2_ueyxw")]
+[node name="Brenda" parent="." unique_id=221642835 instance=ExtResource("2_8o2qh")]
+visible = false
+position = Vector2(-822, 89)
+
+[node name="Jim" parent="." unique_id=2080095158 instance=ExtResource("2_ueyxw")]
 visible = false
 position = Vector2(838, 109)
 
@@ -16,4 +21,5 @@ scale = Vector2(3, 3)
 texture = ExtResource("3_ydar2")
 region_rect = Rect2(265.83313, 1090.2164, 934.16016, 467.12244)
 
+[connection signal="on_click" from="Brenda" to="." method="_on_brenda_on_click"]
 [connection signal="on_click" from="Jim" to="." method="_on_jim_on_click"]

@@ -25,10 +25,10 @@ func _on_action_timer_timeout() -> void:
 	print(choice)
 	
 	if (choice & jim):
-		front_scene.jim_stat += 25
+		front_scene.jim_stat += 5
 	
 	if (choice & brenda):
-		front_scene.brenda_stat += 5
+		front_scene.brenda_stat += 25
 	
 	if (choice & mike):
 		front_scene.mike_stat += 5

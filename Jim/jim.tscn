@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cjqv1q378a53y"]
 
 [ext_resource type="Script" uid="uid://dioosagyo5xkg" path="res://Jim/jim.gd" id="1_cgauj"]
-[ext_resource type="Texture2D" uid="uid://cl872uwkwcqsm" path="res://gambler-jam-doodles.png" id="1_d7eu6"]
+[ext_resource type="Texture2D" uid="uid://d3wvop4utuott" path="res://Jim/jim.png" id="2_cgauj"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3sp2k"]
 radius = 127.0
@@ -63,8 +63,7 @@ scale = Vector2(0.5, 0.5)
 script = ExtResource("1_cgauj")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1154788697]
-texture = ExtResource("1_d7eu6")
-region_enabled = true
+texture = ExtResource("2_cgauj")
 region_rect = Rect2(1894.285, 121.220215, 341.73645, 558.6778)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=297241327]
