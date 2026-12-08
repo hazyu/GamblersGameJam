@@ -10,6 +10,12 @@ func _ready() -> void:
 	Globals.goal = Globals.level * 500
 	crt.visible = Globals.crt
 	
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("toggle_phone"):
+		hands_container.visible = not hands_container.visible
+
+	front_scene.mike_stat += 0.25 * delta
+	
 	
 func _physics_process(delta: float) -> void:
 	var diff = get_global_mouse_position() / 3
@@ -23,9 +29,8 @@ func _on_action_timer_timeout() -> void:
 	# get active coworkers
 	var jim = int(front_scene.jim_active) << 0
 	var brenda = int(front_scene.brenda_active) << 1
-	var mike = int(front_scene.mike_active) << 2
 	
-	var coworkers = jim | brenda | mike
+	var coworkers = jim | brenda
 	if coworkers == 0: return
 	
 	var choice = randi_range(1, coworkers)
@@ -35,12 +40,4 @@ func _on_action_timer_timeout() -> void:
 		front_scene.jim_stat += 5
 	
 	if (choice & brenda):
-		front_scene.brenda_stat += 25
-	
-	if (choice & mike):
-		front_scene.mike_stat += 5
-
-
-func _on_camera_toggle_mouse_entered() -> void:
-	hands_container.visible = not hands_container.visible
-	front_scene.on_phone = hands_container.visible
+		front_scene.brenda_stat += 10

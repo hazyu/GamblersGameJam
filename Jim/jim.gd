@@ -2,7 +2,6 @@ extends Area2D
 class_name Jim
 
 signal on_click
-signal game_over
 
 var hovering = false
 var should_move = true
@@ -32,5 +31,5 @@ func _physics_process(delta: float) -> void:
 
 func _on_walk_end() -> void:
 	print("Game Over!")
-	emit_signal("game_over")
 	should_move = false
+	Globals.game_over = true

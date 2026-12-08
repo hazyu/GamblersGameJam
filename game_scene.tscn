@@ -34,6 +34,14 @@ autostart = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1390603970]
 
+[node name="CRT" type="ColorRect" parent="CanvasLayer" unique_id=433232389]
+visible = false
+material = SubResource("ShaderMaterial_yqit8")
+custom_minimum_size = Vector2(1920, 1080)
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
 [node name="Control" type="Control" parent="CanvasLayer" unique_id=798949724]
 layout_mode = 3
 anchors_preset = 0
@@ -50,12 +58,6 @@ theme_override_font_sizes/font_size = 64
 text = "$100"
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="CameraToggle" type="Control" parent="CanvasLayer/Control" unique_id=850479813]
-anchors_preset = 0
-offset_top = 1000.0
-offset_right = 1920.0
-offset_bottom = 1080.0
 
 [node name="HandsContainer" type="Control" parent="CanvasLayer/Control" unique_id=629296441]
 visible = false
@@ -87,12 +89,4 @@ offset_bottom = 1081.0
 mouse_filter = 2
 texture = ExtResource("3_v1wow")
 
-[node name="CRT" type="ColorRect" parent="CanvasLayer" unique_id=433232389]
-material = SubResource("ShaderMaterial_yqit8")
-custom_minimum_size = Vector2(1920, 1080)
-offset_right = 40.0
-offset_bottom = 40.0
-mouse_filter = 2
-
 [connection signal="timeout" from="ActionTimer" to="." method="_on_action_timer_timeout"]
-[connection signal="mouse_entered" from="CanvasLayer/Control/CameraToggle" to="." method="_on_camera_toggle_mouse_entered"]

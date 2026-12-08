@@ -4,6 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://bnwpdhg0h4nn" path="res://brenda/brenda.tscn" id="2_8o2qh"]
 [ext_resource type="PackedScene" uid="uid://cjqv1q378a53y" path="res://Jim/jim.tscn" id="2_ueyxw"]
 [ext_resource type="Texture2D" uid="uid://b6i86kapiapuw" path="res://cubicle-desk.png" id="3_ydar2"]
+[ext_resource type="PackedScene" uid="uid://dq6yrpga2pdtj" path="res://mike/mike.tscn" id="4_112am"]
+[ext_resource type="Texture2D" uid="uid://c456u5o10a2bk" path="res://cubicle-monitor.png" id="6_vxu2j"]
+[ext_resource type="Texture2D" uid="uid://d4a1iy1y6vrd4" path="res://cubicle-keyboard.png" id="7_c23qx"]
+[ext_resource type="Texture2D" uid="uid://b4bbd7seletgc" path="res://cubicle-coffee.png" id="8_ya0qw"]
+[ext_resource type="Texture2D" uid="uid://nkuhsosi5pxr" path="res://cubicle-organiser.png" id="9_dnah7"]
 
 [node name="FrontScene" type="Node2D" unique_id=897393947]
 script = ExtResource("1_ydar2")
@@ -16,12 +21,35 @@ position = Vector2(-822, 89)
 visible = false
 position = Vector2(838, 109)
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=29220504]
+[node name="Mike" parent="." unique_id=1158812558 instance=ExtResource("4_112am")]
+position = Vector2(0, 50)
+
+[node name="DeskContainer" type="Node2D" parent="." unique_id=1515451694]
+
+[node name="DeskSprite" type="Sprite2D" parent="DeskContainer" unique_id=29220504]
 scale = Vector2(3, 3)
 texture = ExtResource("3_ydar2")
 region_rect = Rect2(265.83313, 1090.2164, 934.16016, 467.12244)
 
-[connection signal="game_over" from="Brenda" to="." method="_on_brenda_game_over"]
+[node name="Monitor" type="Sprite2D" parent="DeskContainer" unique_id=656715337]
+scale = Vector2(3, 3)
+texture = ExtResource("6_vxu2j")
+
+[node name="Keyboard" type="Sprite2D" parent="DeskContainer" unique_id=1282095828]
+position = Vector2(3.499939, 6.9999847)
+scale = Vector2(2.9421873, 2.938889)
+texture = ExtResource("7_c23qx")
+
+[node name="Coffee" type="Sprite2D" parent="DeskContainer" unique_id=1048310461]
+position = Vector2(80.99999, -17.000002)
+scale = Vector2(2.9375, 3.1083333)
+texture = ExtResource("8_ya0qw")
+
+[node name="Organizer" type="Sprite2D" parent="DeskContainer" unique_id=1289850108]
+position = Vector2(-39, 19)
+scale = Vector2(2.9265628, 3.0027778)
+texture = ExtResource("9_dnah7")
+
 [connection signal="on_click" from="Brenda" to="." method="_on_brenda_on_click"]
-[connection signal="game_over" from="Jim" to="." method="_on_jim_game_over"]
 [connection signal="on_click" from="Jim" to="." method="_on_jim_on_click"]
+[connection signal="on_click" from="Mike" to="." method="_on_mike_on_click"]
