@@ -12,6 +12,7 @@ var mike_active = false
 
 var game_end = false
 var won = false
+var on_phone = false
 
 @onready var jim: Jim = $Jim
 @onready var brenda: Brenda = $Brenda
@@ -30,16 +31,24 @@ func _process(_delta: float) -> void:
 		brenda.animation_player.play("walk")
 
 func _on_jim_on_click() -> void:
-	if jim_stat >= 50 and not game_end:
+	if jim_stat >= 50 and not game_end and not on_phone:
 		jim_stat = 0
+		jim.time = 0
 		jim.visible = false
 		jim.position = jim.starting_position
 		jim.animation_player.play("RESET")
 
-
 func _on_brenda_on_click() -> void:
-	if brenda_stat >= 50 and not game_end:
+	if brenda_stat >= 50 and not game_end and not on_phone:
 		brenda_stat = 0
 		brenda.visible = false
+		brenda.time = 0
 		brenda.position = brenda.starting_position
 		brenda.animation_player.play("RESET")
+
+
+func _on_brenda_game_over() -> void:
+	game_end = true
+
+func _on_jim_game_over() -> void:
+	game_end = true

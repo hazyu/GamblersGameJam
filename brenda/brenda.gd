@@ -25,7 +25,6 @@ func _physics_process(delta: float) -> void:
 	time += delta
 	if hovering and Input.is_action_just_pressed("click_on_coworker"):
 		emit_signal("on_click")
-		time = 0
 	
 	if visible and should_move:
 		position.x -= 150 * delta

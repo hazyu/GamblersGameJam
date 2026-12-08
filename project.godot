@@ -14,6 +14,10 @@ config/name="GamblersGameJam"
 run/main_scene="uid://dvhymnv3ebxn7"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
+[autoload]
+
+Globals="*uid://jnguta7jviwf"
+
 [display]
 
 window/size/viewport_width=1920

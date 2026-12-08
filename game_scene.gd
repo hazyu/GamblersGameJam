@@ -2,13 +2,20 @@ extends Node2D
 
 @onready var front_scene: FrontScene = $FrontScene
 @onready var camera_2d: Camera2D = $Camera2D
+@onready var money_label: Label = $CanvasLayer/Control/MoneyLabel
+@onready var hands_container: Control = $CanvasLayer/Control/HandsContainer
+@onready var crt: ColorRect = $CanvasLayer/CRT
 
 func _ready() -> void:
-	pass
-
+	Globals.goal = Globals.level * 500
+	crt.visible = Globals.crt
+	
+	
 func _physics_process(delta: float) -> void:
 	var diff = get_global_mouse_position() / 3
 	camera_2d.offset = Vector2(diff.x, 0)
+	
+	money_label.text = "$" + str(Globals.money)
 
 func _on_action_timer_timeout() -> void:
 	randomize()
@@ -32,3 +39,8 @@ func _on_action_timer_timeout() -> void:
 	
 	if (choice & mike):
 		front_scene.mike_stat += 5
+
+
+func _on_camera_toggle_mouse_entered() -> void:
+	hands_container.visible = not hands_container.visible
+	front_scene.on_phone = hands_container.visible

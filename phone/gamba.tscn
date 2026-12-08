@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cvbuedrshq45y"]
+
+[ext_resource type="Script" uid="uid://d28br0uge0w7w" path="res://phone/gamba.gd" id="1_ko85c"]
+
+[node name="Gamba" type="Node2D" unique_id=441323581]
+script = ExtResource("1_ko85c")
+
+[node name="Control" type="Control" parent="." unique_id=249356865]
+custom_minimum_size = Vector2(240, 445)
+custom_maximum_size = Vector2(240, 445)
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=2052459959]
+layout_mode = 0
+offset_right = 240.0
+offset_bottom = 445.0
+mouse_filter = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="Control" unique_id=972314488]
+layout_mode = 0
+offset_top = 379.0
+offset_right = 238.0
+offset_bottom = 419.0
+mouse_filter = 2
+
+[node name="Button" type="Button" parent="Control/CenterContainer" unique_id=365753704]
+layout_mode = 2
+text = "GAMBA"
+
+[node name="WinLoseLabel" type="Label" parent="Control" unique_id=1626475293]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 238.0
+offset_bottom = 444.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "LOSE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Control/CenterContainer/Button" to="." method="_on_button_pressed"]

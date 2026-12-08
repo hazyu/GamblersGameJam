@@ -21,5 +21,7 @@ scale = Vector2(3, 3)
 texture = ExtResource("3_ydar2")
 region_rect = Rect2(265.83313, 1090.2164, 934.16016, 467.12244)
 
+[connection signal="game_over" from="Brenda" to="." method="_on_brenda_game_over"]
 [connection signal="on_click" from="Brenda" to="." method="_on_brenda_on_click"]
+[connection signal="game_over" from="Jim" to="." method="_on_jim_game_over"]
 [connection signal="on_click" from="Jim" to="." method="_on_jim_on_click"]
