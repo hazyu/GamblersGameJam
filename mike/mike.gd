@@ -14,7 +14,7 @@ func _process(_delta: float) -> void:
 	if hovering and Input.is_action_just_pressed("click_on_coworker"):
 		emit_signal("on_click")
 	
-	if amount >= 100:
+	if amount >= 2:
 		Globals.game_over = true
 	
 

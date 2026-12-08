@@ -29,7 +29,7 @@ func _process(_delta: float) -> void:
 		brenda.visible = true
 		brenda.animation_player.play("walk")
 	
-	if mike_active:
+	if mike_active and not Globals.game_over:
 		mike.position.y -= 0.25 * mike_stat
 		mike.amount = mike_stat
 

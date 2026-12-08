@@ -4,8 +4,8 @@
 [ext_resource type="Script" uid="uid://7m65nh30fl4r" path="res://brenda/brenda.gd" id="2_vkood"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3sp2k"]
-radius = 127.0
-height = 430.0
+radius = 121.0
+height = 286.6667
 
 [sub_resource type="Animation" id="Animation_cgauj"]
 length = 0.001
@@ -63,11 +63,12 @@ scale = Vector2(0.5, 0.5)
 script = ExtResource("2_vkood")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1154788697]
+scale = Vector2(3, 3)
 texture = ExtResource("2_mbjoj")
 region_rect = Rect2(1412.1147, 67.81822, 445.71265, 523.8272)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=297241327]
-position = Vector2(-23, 23)
+position = Vector2(2.333334, 20.333334)
 shape = SubResource("CapsuleShape2D_3sp2k")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1832635012]

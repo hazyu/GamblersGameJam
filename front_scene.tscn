@@ -22,7 +22,7 @@ visible = false
 position = Vector2(838, 109)
 
 [node name="Mike" parent="." unique_id=1158812558 instance=ExtResource("4_112am")]
-position = Vector2(0, 50)
+position = Vector2(0, -36)
 
 [node name="DeskContainer" type="Node2D" parent="." unique_id=1515451694]
 

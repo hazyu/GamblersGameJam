@@ -4,17 +4,19 @@
 [ext_resource type="Texture2D" uid="uid://bv6y5q10mx7h3" path="res://mike/mike.png" id="2_05mgf"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_heym1"]
-radius = 147.48898
+radius = 98.02041
 
 [node name="Mike" type="Area2D" unique_id=1158812558]
 script = ExtResource("1_05mgf")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=109571862]
+texture_filter = 1
+scale = Vector2(2, 2)
 texture = ExtResource("2_05mgf")
 region_rect = Rect2(988.7085, 39.039307, 350.27686, 539.3142)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=28579062]
-position = Vector2(0, -118)
+position = Vector2(14, -17)
 shape = SubResource("CircleShape2D_heym1")
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]

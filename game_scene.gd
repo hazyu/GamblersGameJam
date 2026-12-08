@@ -15,13 +15,12 @@ func _process(delta: float) -> void:
 		hands_container.visible = not hands_container.visible
 
 	front_scene.mike_stat += 0.25 * delta
-	
+	money_label.text = "$" + str(Globals.money)
 	
 func _physics_process(delta: float) -> void:
-	var diff = get_global_mouse_position() / 3
-	camera_2d.offset = Vector2(diff.x, 0)
-	
-	money_label.text = "$" + str(Globals.money)
+	if not hands_container.visible:
+		var diff = get_global_mouse_position() / 3
+		camera_2d.offset = Vector2(diff.x, 0)
 
 func _on_action_timer_timeout() -> void:
 	randomize()
