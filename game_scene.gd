@@ -5,17 +5,36 @@ extends Node2D
 @onready var money_label: Label = $CanvasLayer/Control/MoneyLabel
 @onready var hands_container: Control = $CanvasLayer/Control/HandsContainer
 @onready var crt: ColorRect = $CanvasLayer/CRT
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+
+@export_category("game over")
+@export_group("jim")
+@export var jim_head: TextureRect
+@export var jim_right_hand: TextureRect
+@export var jim_left_hand: TextureRect
+
+var should_jim_shake = true
+var t = 0
 
 func _ready() -> void:
 	Globals.goal = Globals.level * 500
 	crt.visible = Globals.crt
-	
+	should_jim_shake = false
+	t = 0
+	animation_player.play("RESET")
+
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("toggle_phone"):
 		hands_container.visible = not hands_container.visible
-
+	
+	t += delta
+	
 	front_scene.mike_stat += 0.25 * delta
 	money_label.text = "$" + str(Globals.money)
+
+	if should_jim_shake:
+		jim_head.rotation_degrees = sin(t * 64) * 4
+
 	
 func _physics_process(delta: float) -> void:
 	if not hands_container.visible:
@@ -36,7 +55,16 @@ func _on_action_timer_timeout() -> void:
 	print(choice)
 	
 	if (choice & jim):
-		front_scene.jim_stat += 5
+		front_scene.jim_stat += 25
 	
 	if (choice & brenda):
 		front_scene.brenda_stat += 10
+
+func _on_jim_game_over():
+	should_jim_shake = true
+
+
+func _on_front_scene_on_jumpscare(name: String) -> void:
+	if name == "jim":
+		front_scene.jim.visible = false
+		animation_player.play("jim_jumpscare")

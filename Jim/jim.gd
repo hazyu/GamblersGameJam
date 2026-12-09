@@ -2,6 +2,7 @@ extends Area2D
 class_name Jim
 
 signal on_click
+signal on_game_over
 
 var hovering = false
 var should_move = true
@@ -33,3 +34,4 @@ func _on_walk_end() -> void:
 	print("Game Over!")
 	should_move = false
 	Globals.game_over = true
+	emit_signal("on_game_over", "jim")

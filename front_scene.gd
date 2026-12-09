@@ -1,6 +1,8 @@
 extends Node2D
 class_name FrontScene
 
+signal on_jumpscare
+
 var jim_stat = 0
 var jim_active = true
 
@@ -21,11 +23,11 @@ func _ready() -> void:
 	brenda_stat = 0
 
 func _process(_delta: float) -> void:
-	if jim_stat >= 50 and not jim.visible:
+	if jim_stat >= 50 and not jim.visible and not Globals.game_over:
 		jim.visible = true
 		jim.animation_player.play("walk")
 	
-	if brenda_stat >= 50 and not brenda.visible:
+	if brenda_stat >= 50 and not brenda.visible and not Globals.game_over:
 		brenda.visible = true
 		brenda.animation_player.play("walk")
 	
@@ -53,3 +55,7 @@ func _on_mike_on_click() -> void:
 	mike_stat = 0
 	mike.position = mike.starting_position
 	mike.amount = 0
+
+
+func _on_game_over(name: String) -> void:
+	emit_signal("on_jumpscare", name)

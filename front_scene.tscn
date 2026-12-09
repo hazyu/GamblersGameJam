@@ -52,4 +52,5 @@ texture = ExtResource("9_dnah7")
 
 [connection signal="on_click" from="Brenda" to="." method="_on_brenda_on_click"]
 [connection signal="on_click" from="Jim" to="." method="_on_jim_on_click"]
+[connection signal="on_game_over" from="Jim" to="." method="_on_game_over"]
 [connection signal="on_click" from="Mike" to="." method="_on_mike_on_click"]

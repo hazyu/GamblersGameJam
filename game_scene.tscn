@@ -5,6 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://cvbuedrshq45y" path="res://phone/gamba.tscn" id="3_mixcd"]
 [ext_resource type="Texture2D" uid="uid://b2xewmqysr8j" path="res://phone.png" id="3_v1wow"]
 [ext_resource type="Shader" uid="uid://dfq0rvxgbkw08" path="res://crt.gdshader" id="5_mj2jn"]
+[ext_resource type="Texture2D" uid="uid://c3usvkkfycxs4" path="res://gameover/worker-jim-gameover-face.png" id="6_kdryc"]
+[ext_resource type="Texture2D" uid="uid://6hy46n6luqwm" path="res://gameover/worker-jim-gameover-hand-1.png" id="7_6e45b"]
+[ext_resource type="AudioStream" uid="uid://c0hj400ovqwud" path="res://Empty office, quiet ambiance, white noise for study and sleep 💤_0_120.mp3" id="8_e35lh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yqit8"]
 shader = ExtResource("5_mj2jn")
@@ -21,8 +24,61 @@ shader_parameter/flicker = 0.0
 shader_parameter/noise_amount = 0.03
 shader_parameter/border_color = Color(0, 0, 0, 1)
 
-[node name="GameScene" type="Node2D" unique_id=897393947]
+[sub_resource type="Animation" id="Animation_e35lh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/GameOverContainer/Jim:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 1080)]
+}
+
+[sub_resource type="Animation" id="Animation_udeyl"]
+resource_name = "jim_jumpscare"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/GameOverContainer/Jim:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(3.605001, 0.26794344),
+"update": 0,
+"values": [Vector2(0, 1080), Vector2(0, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_on_jim_game_over"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_miq82"]
+_data = {
+&"RESET": SubResource("Animation_e35lh"),
+&"jim_jumpscare": SubResource("Animation_udeyl")
+}
+
+[node name="GameScene" type="Node2D" unique_id=897393947 node_paths=PackedStringArray("jim_head", "jim_right_hand", "jim_left_hand")]
 script = ExtResource("1_po0ka")
+jim_head = NodePath("CanvasLayer/GameOverContainer/Jim/JimHead")
+jim_right_hand = NodePath("CanvasLayer/GameOverContainer/Jim/JimHand")
+jim_left_hand = NodePath("CanvasLayer/GameOverContainer/Jim/JimHand2")
 
 [node name="FrontScene" parent="." unique_id=1907852959 instance=ExtResource("1_mlf6e")]
 z_index = 1
@@ -89,4 +145,44 @@ offset_bottom = 1081.0
 mouse_filter = 2
 texture = ExtResource("3_v1wow")
 
+[node name="GameOverContainer" type="Control" parent="CanvasLayer" unique_id=473268379]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Jim" type="Control" parent="CanvasLayer/GameOverContainer" unique_id=1404294258]
+anchors_preset = 0
+offset_top = 1080.0
+offset_right = 40.0
+offset_bottom = 1120.0
+
+[node name="JimHead" type="TextureRect" parent="CanvasLayer/GameOverContainer/Jim" unique_id=585082058]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+pivot_offset = Vector2(960, 540)
+texture = ExtResource("6_kdryc")
+
+[node name="JimHand" type="TextureRect" parent="CanvasLayer/GameOverContainer/Jim" unique_id=2112090824]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("7_6e45b")
+
+[node name="JimHand2" type="TextureRect" parent="CanvasLayer/GameOverContainer/Jim" unique_id=298554680]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("7_6e45b")
+flip_h = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1127403684]
+libraries/ = SubResource("AnimationLibrary_miq82")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=679281945]
+stream = ExtResource("8_e35lh")
+autoplay = true
+
+[connection signal="on_jumpscare" from="FrontScene" to="." method="_on_front_scene_on_jumpscare"]
 [connection signal="timeout" from="ActionTimer" to="." method="_on_action_timer_timeout"]
