@@ -4,8 +4,8 @@
 [ext_resource type="Script" uid="uid://7m65nh30fl4r" path="res://brenda/brenda.gd" id="2_vkood"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3sp2k"]
-radius = 121.0
-height = 286.6667
+radius = 137.66667
+height = 383.33334
 
 [sub_resource type="Animation" id="Animation_cgauj"]
 length = 0.001

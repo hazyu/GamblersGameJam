@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://3e4giyuxieq0" path="res://front_scene.gd" id="1_ydar2"]
 [ext_resource type="PackedScene" uid="uid://bnwpdhg0h4nn" path="res://brenda/brenda.tscn" id="2_8o2qh"]
+[ext_resource type="Texture2D" uid="uid://bhwdkj2eeolid" path="res://cubicle-bkg.png" id="2_c23qx"]
 [ext_resource type="PackedScene" uid="uid://cjqv1q378a53y" path="res://Jim/jim.tscn" id="2_ueyxw"]
 [ext_resource type="Texture2D" uid="uid://b6i86kapiapuw" path="res://cubicle-desk.png" id="3_ydar2"]
 [ext_resource type="PackedScene" uid="uid://dq6yrpga2pdtj" path="res://mike/mike.tscn" id="4_112am"]
@@ -12,6 +13,22 @@
 
 [node name="FrontScene" type="Node2D" unique_id=897393947]
 script = ExtResource("1_ydar2")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1079725864]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(1460, 180)
+texture = ExtResource("2_c23qx")
+stretch_mode = 4
 
 [node name="Brenda" parent="." unique_id=221642835 instance=ExtResource("2_8o2qh")]
 visible = false
@@ -54,3 +71,4 @@ texture = ExtResource("9_dnah7")
 [connection signal="on_click" from="Jim" to="." method="_on_jim_on_click"]
 [connection signal="on_game_over" from="Jim" to="." method="_on_game_over"]
 [connection signal="on_click" from="Mike" to="." method="_on_mike_on_click"]
+[connection signal="on_game_over" from="Mike" to="." method="_on_mike_on_game_over"]

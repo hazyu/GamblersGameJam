@@ -1,4 +1,5 @@
 extends Node2D
+class_name GameScene
 
 @onready var front_scene: FrontScene = $FrontScene
 @onready var camera_2d: Camera2D = $Camera2D
@@ -18,14 +19,16 @@ var t = 0
 
 func _ready() -> void:
 	Globals.goal = Globals.level * 500
+	Globals.game_over = false
 	crt.visible = Globals.crt
 	should_jim_shake = false
 	t = 0
 	animation_player.play("RESET")
 
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("toggle_phone"):
+	if Input.is_action_just_pressed("toggle_phone") and not Globals.game_over:
 		hands_container.visible = not hands_container.visible
+		front_scene.on_phone = hands_container.visible
 	
 	t += delta
 	
@@ -56,10 +59,10 @@ func _on_action_timer_timeout() -> void:
 	var choice = randi_range(1, coworkers)
 	
 	if (choice & jim):
-		front_scene.jim_stat += 25
+		front_scene.jim_stat += 0
 	
 	if (choice & brenda):
-		front_scene.brenda_stat += 10
+		front_scene.brenda_stat += 0
 
 func _on_jim_game_over():
 	should_jim_shake = true
@@ -69,3 +72,9 @@ func _on_front_scene_on_jumpscare(name: String) -> void:
 	if name == "jim":
 		front_scene.jim.visible = false
 		animation_player.play("jim_jumpscare")
+	elif name == "mike":
+		front_scene.mike.visible = false
+		animation_player.play("mike_jumpscare")
+
+func _reset_game():
+	get_tree().reload_current_scene()

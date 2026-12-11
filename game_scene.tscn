@@ -8,6 +8,11 @@
 [ext_resource type="Texture2D" uid="uid://c3usvkkfycxs4" path="res://gameover/worker-jim-gameover-face.png" id="6_kdryc"]
 [ext_resource type="Texture2D" uid="uid://6hy46n6luqwm" path="res://gameover/worker-jim-gameover-hand-1.png" id="7_6e45b"]
 [ext_resource type="AudioStream" uid="uid://c0hj400ovqwud" path="res://Empty office, quiet ambiance, white noise for study and sleep 💤_0_120.mp3" id="8_e35lh"]
+[ext_resource type="Texture2D" uid="uid://dja30tef3ea77" path="res://gameover/worker-mike-gameover-face.png" id="8_udeyl"]
+[ext_resource type="Texture2D" uid="uid://dev0hsnv5osbx" path="res://gameover/worker-mike-gameover-hand-1-back.png" id="9_miq82"]
+[ext_resource type="Texture2D" uid="uid://b8odud58oo58f" path="res://gameover/worker-mike-gameover-hand-2-back.png" id="9_ueiaa"]
+[ext_resource type="Texture2D" uid="uid://bnhu0fssdtkxe" path="res://gameover/worker-mike-gameover-hand-1-front.png" id="11_daj04"]
+[ext_resource type="Texture2D" uid="uid://cjxq1jemc5ohh" path="res://gameover/worker-mike-gameover-hand-2-front.png" id="12_daj04"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yqit8"]
 shader = ExtResource("5_mj2jn")
@@ -44,6 +49,54 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector2(0, 1080)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/GameOverContainer/Mike:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/GameOverContainer/Mike:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CanvasLayer/GameOverContainer/Mike:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CanvasLayer/Black:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_udeyl"]
 resource_name = "jim_jumpscare"
@@ -66,18 +119,87 @@ tracks/1/path = NodePath(".")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [],
 "method": &"_on_jim_game_over"
+}, {
+"args": [],
+"method": &"_reset_game"
 }]
+}
+
+[sub_resource type="Animation" id="Animation_daj04"]
+resource_name = "mike_jumpscare"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/GameOverContainer/Mike:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/GameOverContainer/Mike:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(960, 0), Vector2(-180, -60)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CanvasLayer/GameOverContainer/Mike:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.2, 0.2), Vector2(1.2, 1.2)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_reset_game"
+}]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("CanvasLayer/Black:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.15),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_miq82"]
 _data = {
 &"RESET": SubResource("Animation_e35lh"),
-&"jim_jumpscare": SubResource("Animation_udeyl")
+&"jim_jumpscare": SubResource("Animation_udeyl"),
+&"mike_jumpscare": SubResource("Animation_daj04")
 }
 
 [node name="GameScene" type="Node2D" unique_id=897393947 node_paths=PackedStringArray("jim_head", "jim_right_hand", "jim_left_hand")]
@@ -85,6 +207,7 @@ script = ExtResource("1_po0ka")
 jim_head = NodePath("CanvasLayer/GameOverContainer/Jim/JimHead")
 jim_right_hand = NodePath("CanvasLayer/GameOverContainer/Jim/JimHand")
 jim_left_hand = NodePath("CanvasLayer/GameOverContainer/Jim/JimHand2")
+metadata/_edit_horizontal_guides_ = [344.0]
 
 [node name="FrontScene" parent="." unique_id=1907852959 instance=ExtResource("1_mlf6e")]
 z_index = 1
@@ -122,6 +245,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="HandsContainer" type="Control" parent="CanvasLayer/Control" unique_id=629296441]
+visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -141,7 +265,7 @@ layout_mode = 2
 [node name="SubViewport" type="SubViewport" parent="CanvasLayer/Control/HandsContainer/PanelContainer/SubViewportContainer" unique_id=2029642497]
 handle_input_locally = false
 size = Vector2i(420, 600)
-render_target_update_mode = 4
+render_target_update_mode = 0
 
 [node name="Gamba" parent="CanvasLayer/Control/HandsContainer/PanelContainer/SubViewportContainer/SubViewport" unique_id=441323581 instance=ExtResource("3_mixcd")]
 
@@ -183,6 +307,48 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 texture = ExtResource("7_6e45b")
 flip_h = true
+
+[node name="Mike" type="Control" parent="CanvasLayer/GameOverContainer" unique_id=867151512]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="RightArm" type="TextureRect" parent="CanvasLayer/GameOverContainer/Mike" unique_id=975966951]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("9_miq82")
+
+[node name="LeftArm" type="TextureRect" parent="CanvasLayer/GameOverContainer/Mike" unique_id=741000374]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("9_ueiaa")
+
+[node name="RightHand" type="TextureRect" parent="CanvasLayer/GameOverContainer/Mike" unique_id=1600904829]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("11_daj04")
+
+[node name="LeftHand" type="TextureRect" parent="CanvasLayer/GameOverContainer/Mike" unique_id=1465943127]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("12_daj04")
+
+[node name="MikeHead" type="TextureRect" parent="CanvasLayer/GameOverContainer/Mike" unique_id=1379276894]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("8_udeyl")
+
+[node name="Black" type="ColorRect" parent="CanvasLayer" unique_id=1580894345]
+visible = false
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0, 0, 1)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1127403684]
 libraries/ = SubResource("AnimationLibrary_miq82")

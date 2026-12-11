@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bv6y5q10mx7h3" path="res://mike/mike.png" id="2_05mgf"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_heym1"]
-radius = 98.02041
+radius = 130.31117
 
 [node name="Mike" type="Area2D" unique_id=1158812558]
 script = ExtResource("1_05mgf")
