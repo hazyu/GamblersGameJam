@@ -37,11 +37,13 @@ func _process(delta: float) -> void:
 
 	
 func _physics_process(delta: float) -> void:
-	if not hands_container.visible:
+	if not hands_container.visible and not Globals.game_over:
 		var diff = get_global_mouse_position() / 3
 		camera_2d.offset = Vector2(diff.x, 0)
 
 func _on_action_timer_timeout() -> void:
+	if Globals.game_over: return
+	
 	randomize()
 	
 	# get active coworkers
@@ -52,7 +54,6 @@ func _on_action_timer_timeout() -> void:
 	if coworkers == 0: return
 	
 	var choice = randi_range(1, coworkers)
-	print(choice)
 	
 	if (choice & jim):
 		front_scene.jim_stat += 25

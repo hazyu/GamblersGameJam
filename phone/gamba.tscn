@@ -6,8 +6,7 @@
 script = ExtResource("1_ko85c")
 
 [node name="Control" type="Control" parent="." unique_id=249356865]
-custom_minimum_size = Vector2(240, 445)
-custom_maximum_size = Vector2(240, 445)
+custom_minimum_size = Vector2(440, 617)
 clip_contents = true
 layout_mode = 3
 anchors_preset = 0
@@ -17,15 +16,15 @@ mouse_filter = 2
 
 [node name="ColorRect" type="ColorRect" parent="Control" unique_id=2052459959]
 layout_mode = 0
-offset_right = 240.0
-offset_bottom = 445.0
+offset_right = 2000.0
+offset_bottom = 2000.0
 mouse_filter = 2
 
 [node name="CenterContainer" type="CenterContainer" parent="Control" unique_id=972314488]
 layout_mode = 0
-offset_top = 379.0
-offset_right = 238.0
-offset_bottom = 419.0
+offset_top = 501.0
+offset_right = 421.0
+offset_bottom = 541.0
 mouse_filter = 2
 
 [node name="Button" type="Button" parent="Control/CenterContainer" unique_id=365753704]
@@ -36,8 +35,8 @@ text = "GAMBA"
 layout_mode = 0
 offset_left = 1.0
 offset_top = 1.0
-offset_right = 238.0
-offset_bottom = 444.0
+offset_right = 420.0
+offset_bottom = 617.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 64
 text = "LOSE"

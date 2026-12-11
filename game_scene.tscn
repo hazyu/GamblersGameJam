@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://caylkp6l02ikr" path="res://front_scene.tscn" id="1_mlf6e"]
 [ext_resource type="Script" uid="uid://d33f6b4p4vt6f" path="res://game_scene.gd" id="1_po0ka"]
 [ext_resource type="PackedScene" uid="uid://cvbuedrshq45y" path="res://phone/gamba.tscn" id="3_mixcd"]
-[ext_resource type="Texture2D" uid="uid://b2xewmqysr8j" path="res://phone.png" id="3_v1wow"]
+[ext_resource type="Texture2D" uid="uid://jqpxac30qabk" path="res://phone-hand.png" id="5_e35lh"]
 [ext_resource type="Shader" uid="uid://dfq0rvxgbkw08" path="res://crt.gdshader" id="5_mj2jn"]
 [ext_resource type="Texture2D" uid="uid://c3usvkkfycxs4" path="res://gameover/worker-jim-gameover-face.png" id="6_kdryc"]
 [ext_resource type="Texture2D" uid="uid://6hy46n6luqwm" path="res://gameover/worker-jim-gameover-hand-1.png" id="7_6e45b"]
@@ -23,6 +23,12 @@ shader_parameter/brightness = 1.15
 shader_parameter/flicker = 0.0
 shader_parameter/noise_amount = 0.03
 shader_parameter/border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_heym1"]
+corner_radius_top_left = 128
+corner_radius_top_right = 128
+corner_radius_bottom_right = 128
+corner_radius_bottom_left = 64
 
 [sub_resource type="Animation" id="Animation_e35lh"]
 length = 0.001
@@ -116,34 +122,35 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="HandsContainer" type="Control" parent="CanvasLayer/Control" unique_id=629296441]
-visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer/Control/HandsContainer" unique_id=782428042]
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Control/HandsContainer" unique_id=987206494]
+clip_children = 1
 layout_mode = 0
-offset_left = 820.0
-offset_top = 522.0
-offset_right = 1060.0
-offset_bottom = 967.0
+offset_left = 750.0
+offset_top = 332.0
+offset_right = 1170.0
+offset_bottom = 932.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_heym1")
 
-[node name="SubViewport" type="SubViewport" parent="CanvasLayer/Control/HandsContainer/SubViewportContainer" unique_id=2029642497]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer/Control/HandsContainer/PanelContainer" unique_id=782428042]
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/Control/HandsContainer/PanelContainer/SubViewportContainer" unique_id=2029642497]
 handle_input_locally = false
-size = Vector2i(240, 445)
-render_target_update_mode = 0
+size = Vector2i(420, 600)
+render_target_update_mode = 4
 
-[node name="Gamba" parent="CanvasLayer/Control/HandsContainer/SubViewportContainer/SubViewport" unique_id=441323581 instance=ExtResource("3_mixcd")]
+[node name="Gamba" parent="CanvasLayer/Control/HandsContainer/PanelContainer/SubViewportContainer/SubViewport" unique_id=441323581 instance=ExtResource("3_mixcd")]
 
 [node name="Hands" type="TextureRect" parent="CanvasLayer/Control/HandsContainer" unique_id=263573815]
-custom_minimum_size = Vector2(594, 572)
 layout_mode = 0
-offset_left = 658.0
-offset_top = 509.0
-offset_right = 1252.0
-offset_bottom = 1081.0
+offset_right = 1920.0
+offset_bottom = 1080.0
 mouse_filter = 2
-texture = ExtResource("3_v1wow")
+texture = ExtResource("5_e35lh")
 
 [node name="GameOverContainer" type="Control" parent="CanvasLayer" unique_id=473268379]
 layout_mode = 3
